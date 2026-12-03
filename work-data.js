@@ -215,7 +215,7 @@ export const PROJECTS = [
       { title: 'Hero', text: '"We don\'t do vanilla." — apresentação de Mariana e do projeto Nau Quero, com chamadas diretas para "explorar o meu trabalho" e "ver projetos", ilustrada por mascotes em vários estilos (criativa, tech, fashion, casual).' },
       { title: 'Marquee de Atitude', text: 'Uma faixa animada resume a proposta de valor em frases curtas: "criar marcas com alma", "transformar ideias em experiências", "pensar fora da caixa", "contar histórias que conectam", "fazer o digital ser mais bonito".' },
       { title: 'Welcome to Nau Quero', text: 'Secção em bordô que explica o projeto em primeira pessoa — um freelancing feito para marcas com alma que não querem seguir o óbvio — com chamada para "vamos conversar?".' },
-      { title: 'Easter Egg', text: 'Um mini-jogo de labirinto escondido na navegação — "Pensa que isto de um reles é feio e irresistível!" — um toque de humor que reforça a personalidade divertida da marca.' },
+      { title: 'Labirinto na Splash Page', text: 'Um labirinto ao abrir o website ("Prova que não és um robô!"), reforçando a personalidade divertida da marca.' },
     ],
     mockups: [
       { id: 'nq-site-mockup-desktop', label: 'Hero — Desktop & Mobile', placeholder: 'Mockup — hero em vários dispositivos', src: './images/nau-quero-website-desktop.webp' },
