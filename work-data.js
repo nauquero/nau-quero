@@ -232,6 +232,7 @@ export const PROJECTS = [
   },
   {
     name: 'Continente', brand: 'Continente / Sonae', year: '2024', category: 'estrategia', categoryLabel: 'Estratégia de Marca',
+    photo: './images/continente-roadmap.webp',
     tags: ['Marketing Relacional', 'Fidelização', 'Benchmarking'],
     desc: 'Plano estratégico académico para otimizar o cartão de fidelização Continente — do diagnóstico às propostas de novo valor.',
     highlight: '8 propostas de novo valor desenvolvidas, cada uma avaliada por viabilidade e impacto potencial — a proposta vencedora projetava um aumento de 12% na taxa de reativação de cartões inativos.',
@@ -240,6 +241,9 @@ export const PROJECTS = [
       { title: 'Posicionamento', text: 'Benchmarking direto aos três principais concorrentes — Poupa Mais (Pingo Doce), Lidl Plus e Clube Auchan — para isolar quatro fatores-chave de sucesso: benefícios financeiros, envolvimento com o público-alvo, integração multicanal e parcerias estratégicas.' },
       { title: 'Plano Estratégico', text: 'Recolha de feedback direto junto de utilizadores reais do cartão, mapeando a jornada de relacionamento atual e identificando pontos de dor e oportunidades de melhoria concretas.' },
       { title: 'Roadmap', text: 'Desenvolvimento de oito propostas de novo valor para o Cartão Continente, cada uma avaliada quanto à viabilidade e ao impacto potencial, com sugestões práticas de implementação.' },
+    ],
+    mockups: [
+      { id: 'continente-mockup-roadmap', label: 'Roadmap de Propostas de Valor', placeholder: 'Roadmap de propostas de valor', src: './images/continente-roadmap.webp' },
     ],
   },
   {
