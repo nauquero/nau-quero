@@ -327,17 +327,8 @@ export const PROJECTS = [
   },
 ];
 
-export const SECTION_ICONS = {
-  'Diagnóstico': '🩺', 'Conceito': '💡', 'Paleta': '🎨', 'Tipografia': '✍️',
-  'Personalidade & Tom de Voz': '🗣️', 'Fotografia': '📷', 'Padrões': '🧩',
-  'Moodboard': '🖼️', 'Visão & Público-Alvo': '🧭', 'Logótipo': '🔖',
-  'Comunicação Digital': '✉️', 'Presença': '🌐', 'Aplicações': '📦',
-  'O que ficou': '✨', 'Processo': '🛠️', 'Mockups': '🖥️', 'Roadmap': '🗺️',
-  'Conclusões': '📌', 'Publicação': '📄',
-};
-
 function sec(title, extra) {
-  return Object.assign({ title, icon: SECTION_ICONS[title] || '•', paras: [], pairs: [], chips: [], chipGroups: [], swatches: [], slots: [], lists: [] }, extra || {});
+  return Object.assign({ title, paras: [], pairs: [], chips: [], chipGroups: [], swatches: [], slots: [], lists: [] }, extra || {});
 }
 
 // Builds the full, structured case-study content for a project's detail view —
