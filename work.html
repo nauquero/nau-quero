@@ -214,11 +214,11 @@
         </div>
         <p style="font-size:12.4px; line-height:1.65; margin:0; color:#391D01;">{{ detail.desc }}</p>
 
-        <div style="position:sticky; top:-1px; z-index:2; margin:0 -30px; padding:10px 30px; background:#FBF4E6; border-top:1px solid rgba(57,29,1,0.16); border-bottom:1px solid rgba(57,29,1,0.16);">
-          <div style="display:flex; gap:7px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:2px;">
+        <div style="position:sticky; top:-1px; z-index:2; margin:0 -30px; padding:0 30px; background:#FBF4E6; border-bottom:1px solid rgba(57,29,1,0.16);">
+          <div style="display:flex; gap:clamp(14px,2.2vw,26px); overflow-x:auto; -webkit-overflow-scrolling:touch;">
             <sc-for list="{{ detail.sections }}" as="tb" hint-placeholder-count="3">
-              <button type="button" onClick="{{ tb.select }}" style="flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; font-family:'Poppins',sans-serif; font-size:10.6px; font-weight:600; letter-spacing:0.015em; white-space:nowrap; color:{{ tb.tabInk }}; background:{{ tb.tabBg }}; border:1px solid {{ tb.tabBorder }}; border-radius:999px; padding:8px 14px; cursor:pointer; transition:transform .25s ease, box-shadow .25s ease, background .25s ease;" style-hover="transform:translateY(-1px);">
-                <span>{{ tb.title }}</span>
+              <button type="button" onClick="{{ tb.select }}" style="flex:0 0 auto; font-family:'Poppins',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.03em; white-space:nowrap; color:{{ tb.tabInk }}; background:transparent; border:0; border-bottom:2px solid {{ tb.tabBorder }}; padding:12px 1px 10px; cursor:pointer; transition:color .25s ease, border-color .25s ease;" style-hover="color:#690A20;">
+                {{ tb.title }}
               </button>
             </sc-for>
           </div>
@@ -423,9 +423,8 @@ class Component extends DCLogic {
         const sections = rawSections.map((s, i) => ({
           title: s.title, isActive: i === activeTab,
           select: () => this.selectTab(i),
-          tabBg: i === activeTab ? '#690A20' : 'transparent',
-          tabInk: i === activeTab ? '#F3E9D2' : '#391D01',
-          tabBorder: i === activeTab ? '#690A20' : 'rgba(57,29,1,0.22)',
+          tabInk: i === activeTab ? '#690A20' : 'rgba(57,29,1,0.55)',
+          tabBorder: i === activeTab ? '#690A20' : 'transparent',
           paras: s.paras, hasParas: s.paras.length > 0,
           lists: s.lists, hasLists: s.lists.length > 0,
           chipGroups: s.chipGroups, hasChipGroups: s.chipGroups.length > 0,
