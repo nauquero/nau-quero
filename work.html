@@ -218,7 +218,7 @@
           <div style="display:flex; gap:7px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:2px;">
             <sc-for list="{{ detail.sections }}" as="tb" hint-placeholder-count="3">
               <button type="button" onClick="{{ tb.select }}" style="flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; font-family:'Poppins',sans-serif; font-size:10.6px; font-weight:600; letter-spacing:0.015em; white-space:nowrap; color:{{ tb.tabInk }}; background:{{ tb.tabBg }}; border:1px solid {{ tb.tabBorder }}; border-radius:999px; padding:8px 14px; cursor:pointer; transition:transform .25s ease, box-shadow .25s ease, background .25s ease;" style-hover="transform:translateY(-1px);">
-                <span style="font-size:12px;">{{ tb.icon }}</span><span>{{ tb.title }}</span>
+                <span>{{ tb.title }}</span>
               </button>
             </sc-for>
           </div>
@@ -227,7 +227,7 @@
         <sc-for list="{{ detail.sections }}" as="sec" hint-placeholder-count="3">
           <sc-if value="{{ sec.isActive }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex; flex-direction:column; gap:14px; animation:nqReveal .32s ease both;">
-            <h3 style="display:flex; align-items:center; gap:10px; margin:0; font-family:'The Seasons','Petrona',Georgia,serif; font-weight:400; font-size:19px; color:#690A20;"><span style="font-size:16px;">{{ sec.icon }}</span>{{ sec.title }}</h3>
+            <h3 style="margin:0; font-family:'The Seasons','Petrona',Georgia,serif; font-weight:400; font-size:19px; color:#690A20;">{{ sec.title }}</h3>
             <sc-if value="{{ sec.hasParas }}" hint-placeholder-val="{{ false }}">
               <sc-for list="{{ sec.paras }}" as="pa" hint-placeholder-count="1">
                 <p style="font-size:11.9px; line-height:1.6; margin:0; color:#391D01;">{{ pa }}</p>
@@ -421,7 +421,7 @@ class Component extends DCLogic {
         const rawSections = d.buildSections(openProject);
         const activeTab = Math.min(this.state.tab, Math.max(rawSections.length - 1, 0));
         const sections = rawSections.map((s, i) => ({
-          title: s.title, icon: s.icon || '•', isActive: i === activeTab,
+          title: s.title, isActive: i === activeTab,
           select: () => this.selectTab(i),
           tabBg: i === activeTab ? '#690A20' : 'transparent',
           tabInk: i === activeTab ? '#F3E9D2' : '#391D01',
