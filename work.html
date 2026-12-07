@@ -213,9 +213,21 @@
           </div>
         </div>
         <p style="font-size:12.4px; line-height:1.65; margin:0; color:#391D01;">{{ detail.desc }}</p>
+
+        <div style="position:sticky; top:-1px; z-index:2; margin:0 -30px; padding:10px 30px; background:#FBF4E6; border-top:1px solid rgba(57,29,1,0.16); border-bottom:1px solid rgba(57,29,1,0.16);">
+          <div style="display:flex; gap:7px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:2px;">
+            <sc-for list="{{ detail.sections }}" as="tb" hint-placeholder-count="3">
+              <button type="button" onClick="{{ tb.select }}" style="flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; font-family:'Poppins',sans-serif; font-size:10.6px; font-weight:600; letter-spacing:0.015em; white-space:nowrap; color:{{ tb.tabInk }}; background:{{ tb.tabBg }}; border:1px solid {{ tb.tabBorder }}; border-radius:999px; padding:8px 14px; cursor:pointer; transition:transform .25s ease, box-shadow .25s ease, background .25s ease;" style-hover="transform:translateY(-1px);">
+                <span style="font-size:12px;">{{ tb.icon }}</span><span>{{ tb.title }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
         <sc-for list="{{ detail.sections }}" as="sec" hint-placeholder-count="3">
-          <div style="display:flex; flex-direction:column; gap:12px; border-top:1px solid rgba(57,29,1,0.16); padding-top:18px;">
-            <h3 style="margin:0; font-family:'The Seasons','Petrona',Georgia,serif; font-weight:400; font-size:17px; color:#690A20;">{{ sec.title }}</h3>
+          <sc-if value="{{ sec.isActive }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; flex-direction:column; gap:14px; animation:nqReveal .32s ease both;">
+            <h3 style="display:flex; align-items:center; gap:10px; margin:0; font-family:'The Seasons','Petrona',Georgia,serif; font-weight:400; font-size:19px; color:#690A20;"><span style="font-size:16px;">{{ sec.icon }}</span>{{ sec.title }}</h3>
             <sc-if value="{{ sec.hasParas }}" hint-placeholder-val="{{ false }}">
               <sc-for list="{{ sec.paras }}" as="pa" hint-placeholder-count="1">
                 <p style="font-size:11.9px; line-height:1.6; margin:0; color:#391D01;">{{ pa }}</p>
@@ -284,6 +296,7 @@
               </div>
             </sc-if>
           </div>
+          </sc-if>
         </sc-for>
       </div>
     </div>
@@ -339,7 +352,7 @@ function slugify(s) {
 }
 
 class Component extends DCLogic {
-  state = { active: 'todos', openName: null, data: null };
+  state = { active: 'todos', openName: null, data: null, tab: 0 };
 
   componentDidMount() {
     import('./work-data.js').then(m => { this._d = m; this.setState({ data: true }); });
@@ -349,8 +362,9 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this._destroy) this._destroy(); if (this._dot) this._dot(); }
 
   selectFilter(k) { this.setState({ active: k }); }
-  openDetail(name) { this.setState({ openName: name }); }
+  openDetail(name) { this.setState({ openName: name, tab: 0 }); }
   closeDetail() { this.setState({ openName: null }); }
+  selectTab(i) { this.setState({ tab: i }); }
 
   matches(p, key) {
     if (key === 'todos') return true;
@@ -404,8 +418,14 @@ class Component extends DCLogic {
         };
       }),
       detail: openProject ? (() => {
-        const sections = d.buildSections(openProject).map(s => ({
-          title: s.title,
+        const rawSections = d.buildSections(openProject);
+        const activeTab = Math.min(this.state.tab, Math.max(rawSections.length - 1, 0));
+        const sections = rawSections.map((s, i) => ({
+          title: s.title, icon: s.icon || '•', isActive: i === activeTab,
+          select: () => this.selectTab(i),
+          tabBg: i === activeTab ? '#690A20' : 'transparent',
+          tabInk: i === activeTab ? '#F3E9D2' : '#391D01',
+          tabBorder: i === activeTab ? '#690A20' : 'rgba(57,29,1,0.22)',
           paras: s.paras, hasParas: s.paras.length > 0,
           lists: s.lists, hasLists: s.lists.length > 0,
           chipGroups: s.chipGroups, hasChipGroups: s.chipGroups.length > 0,
@@ -420,7 +440,7 @@ class Component extends DCLogic {
           categoryBadges: this.categoryBadges(d, openProject),
           slot: 'work-cover-' + slugify(openProject.category + '-' + openProject.name),
           ph: openProject.name, photoSrc: openProject.photo || '',
-          sections,
+          sections, sectionCount: String(sections.length),
         };
       })() : null,
     };

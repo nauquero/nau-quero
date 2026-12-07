@@ -145,6 +145,14 @@ export const PROJECTS = [
       ],
       roadmap: { curto: ['Lançamento da presença digital', 'Fotografia de produto'], medio: ['Comunidade ativa nas redes sociais'], longo: ['Expansão dos materiais de loja'] },
     },
+    highlight: 'Para além da identidade, foi desenvolvida uma webapp de gestão interna que dá ao dono da mercearia controlo total sobre receitas, gastos e produtos — uma ferramenta simples, intuitiva e interativa que substitui um sistema manual e arcaico, vestida com a identidade visual da própria marca.',
+    process: [
+      { title: 'O problema', text: 'A gestão da mercearia era feita de forma manual e arcaica — receitas, gastos e produtos controlados sem qualquer sistema digital, tornando o dia a dia do dono mais lento e mais sujeito a erros.' },
+      { title: 'Prototipagem em Figma', text: 'O desenho da app nasceu no Figma, onde se definiram os ecrãs, a navegação e a forma como a informação devia aparecer antes de se escrever uma linha de código.' },
+      { title: 'Desenvolvimento com Claude Code', text: 'A partir do protótipo, a webapp foi construída com o auxílio do Claude Code — do protótipo ao produto funcional, pronto a usar no dia a dia da loja.' },
+      { title: 'Receitas, Gastos & Produtos', text: 'Três pilares de gestão num só lugar: registo de receitas, controlo de gastos e organização de produtos, para que o dono tenha, de forma clara, a fotografia real do negócio.' },
+      { title: 'Identidade aplicada à app', text: 'A paleta verde e terra, a tipografia e o traço orgânico da marca foram levados para dentro da ferramenta — para que gerir a mercearia pareça tão próximo e natural como a própria loja.' },
+    ],
   },
   {
     name: 'Butty', brand: 'Butty — No ifs, just butts', year: '2026',
@@ -319,8 +327,17 @@ export const PROJECTS = [
   },
 ];
 
+export const SECTION_ICONS = {
+  'Diagnóstico': '🩺', 'Conceito': '💡', 'Paleta': '🎨', 'Tipografia': '✍️',
+  'Personalidade & Tom de Voz': '🗣️', 'Fotografia': '📷', 'Padrões': '🧩',
+  'Moodboard': '🖼️', 'Visão & Público-Alvo': '🧭', 'Logótipo': '🔖',
+  'Comunicação Digital': '✉️', 'Presença': '🌐', 'Aplicações': '📦',
+  'O que ficou': '✨', 'Processo': '🛠️', 'Mockups': '🖥️', 'Roadmap': '🗺️',
+  'Conclusões': '📌', 'Publicação': '📄',
+};
+
 function sec(title, extra) {
-  return Object.assign({ title, paras: [], pairs: [], chips: [], chipGroups: [], swatches: [], slots: [], lists: [] }, extra || {});
+  return Object.assign({ title, icon: SECTION_ICONS[title] || '•', paras: [], pairs: [], chips: [], chipGroups: [], swatches: [], slots: [], lists: [] }, extra || {});
 }
 
 // Builds the full, structured case-study content for a project's detail view —
